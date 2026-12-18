@@ -71,6 +71,7 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
   }
   prepareReveal(document.querySelector('main'));
+  prepareReveal(document.querySelector('footer'));
   document.querySelectorAll('[data-menu-tab]').forEach(function(button) {
     button.addEventListener('click', function() {
       var visibleCategory = document.querySelector('[data-menu-category]:not([hidden])');

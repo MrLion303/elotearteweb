@@ -23,6 +23,16 @@
       document.querySelectorAll('[data-menu-category]').forEach(function(section){section.hidden=section.dataset.menuCategory!==target;});
     });
   });
+  function activateMenuFromHash(){
+    var target=location.hash.replace('#','');
+    var tab=document.querySelector('[data-menu-tab="'+target+'"]');
+    if(tab)tab.click();
+  }
+  if(location.hash)activateMenuFromHash();
+  window.addEventListener('hashchange',activateMenuFromHash);
+  document.querySelectorAll('[data-menu-tab]').forEach(function(button){
+    button.addEventListener('click',function(){history.replaceState(null,'','#'+button.dataset.menuTab);});
+  });
   var form=document.getElementById('event-quote-form');
   if(form)form.addEventListener('submit',function(e){
     e.preventDefault();if(!form.reportValidity())return;

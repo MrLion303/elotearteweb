@@ -41,4 +41,41 @@
     window.open(wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
   });
   document.querySelectorAll('[data-wa-message]').forEach(function(link){link.href=wa+'?text='+encodeURIComponent(link.dataset.waMessage);link.target='_blank';link.rel='noopener';});
+
+  // Entradas al desplazarse, inspiradas en el portafolio creativo.
+  var revealObserver = null;
+  var revealSelector = '.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > .lead, .hero-copy > .hero-actions, .hero-copy > .hero-note, .hero-art, .feature, .section-head, .card, .photo-card, .art-card, .package-card, .rental-card, .menu-intro, .menu-item, .detail-box, .price-table, .extra-note, .quote-aside, .quote-form, .gallery-grid img, .hours-card, .amenity, .contact-card, .footer-top > *, .footer-bottom';
+  function prepareReveal(container) {
+    if (!container) return;
+    var candidates = container.matches && container.matches(revealSelector) ? [container] : [];
+    candidates = candidates.concat(Array.from(container.querySelectorAll ? container.querySelectorAll(revealSelector) : []));
+    var siblingCounts = new Map();
+    candidates.forEach(function(element) {
+      if (element.classList.contains('reveal')) return;
+      var parent = element.parentElement;
+      var count = siblingCounts.get(parent) || 0;
+      siblingCounts.set(parent, count + 1);
+      element.style.setProperty('--reveal-delay', Math.min(count * 85, 340) + 'ms');
+      element.classList.add('reveal');
+      if (revealObserver) revealObserver.observe(element);
+      else element.classList.add('is-visible');
+    });
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  }
+  prepareReveal(document.querySelector('main'));
+  document.querySelectorAll('[data-menu-tab]').forEach(function(button) {
+    button.addEventListener('click', function() {
+      var visibleCategory = document.querySelector('[data-menu-category]:not([hidden])');
+      if (visibleCategory) prepareReveal(visibleCategory);
+    });
+  });
+
 })();

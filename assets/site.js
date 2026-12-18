@@ -13,8 +13,25 @@
   }
   var toggle=document.querySelector('.menu-toggle'), linksEl=document.querySelector('.nav-links');
   if(toggle&&linksEl){
-    toggle.addEventListener('click',function(){var open=linksEl.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
-    linksEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){linksEl.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';});});
+    function closeMobileMenu(){
+      linksEl.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Abrir menú');
+      toggle.textContent='☰';
+    }
+    toggle.addEventListener('click',function(){
+      var open=linksEl.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+      toggle.textContent=open?'×':'☰';
+    });
+    linksEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileMenu);});
+    document.addEventListener('click',function(event){
+      if(linksEl.classList.contains('open')&&!event.target.closest('.nav-inner'))closeMobileMenu();
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape'&&linksEl.classList.contains('open')){closeMobileMenu();toggle.focus();}
+    });
   }
   document.querySelectorAll('[data-menu-tab]').forEach(function(button){
     button.addEventListener('click',function(){

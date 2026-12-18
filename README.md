@@ -1,6 +1,6 @@
 # EloteArte
 
-Sitio web estático de EloteArte, negocio de antojitos y experiencias artísticas en Monterrey, Nuevo León.
+Sitio web estático de EloteArte, negocio de antojitos y experiencias artísticas en Monterrey, Nuevo León. Eslogan: «No quiero terapia, quiero Elote».
 
 ## Páginas
 - `index.html`: inicio.
